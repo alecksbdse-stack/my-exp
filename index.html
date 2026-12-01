@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ndou Ronewa Alecks | Systems Administrator & Web Hosting Specialist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle grid background for infrastructure aesthetic */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(30, 41, 59, 0.35) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(30, 41, 59, 0.35) 1px, transparent 1px);
+        }
+        /* Print styles so clicking "Print / Save PDF" produces a clean resume/portfolio */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #0f172a !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-card {
+                background-color: #f8fafc !important;
+                border: 1px solid #cbd5e1 !important;
+                color: #0f172a !important;
+                break-inside: avoid;
+            }
+            .print-text-dark {
+                color: #0f172a !important;
+            }
+            .print-text-muted {
+                color: #475569 !important;
+            }
+            .bg-grid {
+                background-image: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200 bg-grid">
+
+    <!-- Toast Notification for Copy Actions -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-slate-800 border border-emerald-500/40 text-emerald-300 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm font-mono">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <span id="toast-message">Copied to clipboard</span>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 font-mono text-sm sm:text-base font-semibold text-white tracking-tight">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>
+                <span>alecks<span class="text-emerald-400">@sysadmin</span>:~$</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-400">
+                <a href="#stack" class="hover:text-emerald-400 transition-colors">Tech Stack</a>
+                <a href="#experience" class="hover:text-emerald-400 transition-colors">Experience</a>
+                <a href="#projects" class="hover:text-emerald-400 transition-colors">Projects</a>
+                <a href="#certifications" class="hover:text-emerald-400 transition-colors">Certifications</a>
+                <a href="#contact" class="hover:text-emerald-400 transition-colors">Contact</a>
+            </nav>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="window.print()" class="px-3.5 py-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-medium transition-all flex items-center gap-2 cursor-pointer" title="Print or Save as PDF">
+                    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                    </svg>
+                    <span class="hidden sm:inline">Save PDF</span>
+                </button>
+                <a href="#contact" class="px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs sm:text-sm transition-all shadow-lg shadow-emerald-500/20">
+                    Hire Me
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-20">
+
+        <!-- Hero Section -->
+        <section class="relative pt-4 sm:pt-8">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 font-mono text-xs mb-6 no-print">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>SYSTEM STATUS: AVAILABLE FOR INFRASTRUCTURE & HOSTING ROLES</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-8 space-y-5">
+                    <h1 class="text-3xl sm:text-5xl font-bold text-white print-text-dark tracking-tight leading-tight">
+                        Ndou Ronewa Alecks
+                    </h1>
+                    <p class="text-lg sm:text-xl font-medium text-emerald-400 font-mono">
+                        IT Support Technician | Linux & Windows Systems Administrator | Web & Email Hosting Specialist
+                    </p>
+                    <p class="text-slate-300 print-text-muted text-base sm:text-lg leading-relaxed max-w-2xl">
+                        Dedicated systems and hosting specialist based in Randburg / Johannesburg, Gauteng. Experienced in administering Microsoft 365 & Active Directory environments, architecting self-hosted Linux web and mail servers, managing cPanel/WHM & DNS infrastructure, and delivering SLA-driven Tier 1/Tier 2 technical support.
+                    </p>
+
+                    <!-- Quick Contact Pills -->
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-300 text-sm print-card">
+                            <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            Randburg / Johannesburg, Gauteng, South Africa
+                        </span>
+                        <button onclick="copyText('ndouronewaalecks@gmail.com', 'Email address copied!')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/90 hover:border-emerald-500/50 border border-slate-800 text-slate-300 text-sm transition-colors cursor-pointer print-card">
+                            <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            <span>ndouronewaalecks@gmail.com</span>
+                        </button>
+                        <button onclick="copyText('082 469 8113', 'Phone number copied!')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/90 hover:border-emerald-500/50 border border-slate-800 text-slate-300 text-sm transition-colors cursor-pointer print-card">
+                            <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                            <span>082 469 8113</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Terminal Summary Card -->
+                <div class="lg:col-span-4 rounded-2xl bg-slate-900/95 border border-slate-800 overflow-hidden shadow-xl print-card">
+                    <div class="px-4 py-2.5 bg-slate-850 border-b border-slate-800 flex items-center justify-between no-print">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                        </div>
+                        <span class="font-mono text-xs text-slate-400">sysinfo.sh</span>
+                    </div>
+                    <div class="p-5 font-mono text-xs sm:text-sm space-y-2.5 text-slate-300 print-text-dark">
+                        <div><span class="text-emerald-400">CLOUD_OPS:</span> Microsoft 365 & Active Directory</div>
+                        <div><span class="text-emerald-400">HOSTING:</span> Ubuntu/Nginx, cPanel & WHM (CWSA-1/2)</div>
+                        <div><span class="text-emerald-400">MAIL_STACK:</span> Exchange/M365, Exim, IMAP/SMTP</div>
+                        <div><span class="text-emerald-400">SECURITY:</span> FortiGate/FortiClient VPN, AVG Admin</div>
+                        <div><span class="text-emerald-400">COMMS_NET:</span> 3CX VoIP, DNS, DHCP, TCP/IP</div>
+                        <div class="pt-2 border-t border-slate-800 text-slate-400 text-xs">
+                            $ status &rarr; <span class="text-emerald-400">IT Support Technician @ B&amp;D System Engineers</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Technical Stack Section -->
+        <section id="stack" class="space-y-6 scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-800 pb-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-white print-text-dark">Core Technical Stack</h2>
+                    <p class="text-sm text-slate-400 print-text-muted mt-1">Cloud administration, server hosting, endpoint security, and automation</p>
+                </div>
+                <span class="font-mono text-xs text-emerald-400">01 // INFRASTRUCTURE & TOOLS</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Category 1: Microsoft 365, Systems & Security -->
+                <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 transition-colors space-y-4 print-card">
+                    <div class="flex items-center gap-3">
+                        <div class="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                        </div>
+                        <h3 class="font-semibold text-white print-text-dark">Microsoft 365 & Enterprise IT</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-300 text-xs font-mono border border-cyan-500/30">Microsoft 365 Administration</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 text-slate-300 text-xs font-mono border border-slate-700/70">Active Directory & GPO</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 text-slate-300 text-xs font-mono border border-slate-700/70">MFA & Identity Access</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 text-slate-300 text-xs font-mono border border-slate-700/70">FortiGate & FortiClient VPN</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 text-slate-300 text-xs font-mono border border-slate-700/70">AVG Admin Console</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 text-slate-300 text-xs font-mono border border-slate-700/70">3CX VoIP Systems</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 text-slate-300 text-xs font-mono border border-slate-700/70">Windows 10/11 & Server</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 text-slate-300 text-xs font-mono border border-slate-700/70">Hyper-V & VMware</span>
+                    </div>
+                </div>
+
+                <!-- Category 2: Web & Email Hosting -->
+                <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/40 transition-colors space-y-4 print-card">
+                    <div class="flex items-center gap-3">
+                        <div class="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path></svg>
+                        </div>
+                        <h3 class="font-semibold text-white print-text-dark">Web & Email Hosting</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 text-xs font-mono border border-emerald-500/30">cPanel & WHM (CWSA-1 & 2)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 text-slate-300 text-xs font-mono border border-slate-700/70">Ubuntu Server 24.04/26.04 LTS</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 text-slate-300 text-xs font-mono border border-slate-700/70">Nginx & Docker</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 text-slate-300 text-xs font-mono border border-slate-700/70">Exim Mail Routing</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 text-slate-300 text-xs font-mono border border-slate-700/70">IMAP / POP3 / SMTP</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 text-slate-300 text-xs font-mono border border-slate-700/70">Cloudflare DNS & Tunnels</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 text-slate-300 text-xs font-mono border border-slate-700/70">SSL/TLS & UFW Firewall</span>
+                    </div>
+                </div>
+
+                <!-- Category 3: Development & Automation -->
+                <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-indigo-500/40 transition-colors space-y-4 print-card">
+                    <div class="flex items-center gap-3">
+                        <div class="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <h3 class="font-semibold text-white print-text-dark">Automation, Networking & Web</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-300 text-xs font-mono border border-indigo-500/30">AI-Assisted Dev &amp; Prompt Engineering</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 text-slate-300 text-xs font-mono border border-slate-700/70">PowerShell 5.1 & Robocopy</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 text-slate-300 text-xs font-mono border border-slate-700/70">Bash Backup Scripting</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 text-slate-300 text-xs font-mono border border-slate-700/70">TCP/IP, DNS, DHCP</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 text-slate-300 text-xs font-mono border border-slate-700/70">Network Print Servers</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 text-slate-300 text-xs font-mono border border-slate-700/70">HTML5, CSS3 & JavaScript</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 text-slate-300 text-xs font-mono border border-slate-700/70">Canvas 2D & GitHub Pages</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Experience Timeline Section -->
+        <section id="experience" class="space-y-6 scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-800 pb-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-white print-text-dark">IT Work Experience</h2>
+                    <p class="text-sm text-slate-400 print-text-muted mt-1">Managed ICT service provider support, Microsoft 365 administration, and hardware engineering</p>
+                </div>
+                <span class="font-mono text-xs text-emerald-400">02 // CAREER TIMELINE</span>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Role 1 -->
+                <div class="p-6 rounded-2xl bg-slate-900/85 border border-emerald-500/30 space-y-4 print-card">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <div class="flex items-center gap-2.5">
+                                <h3 class="text-lg font-bold text-white print-text-dark">First Line IT Support Technician</h3>
+                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 font-mono text-xs border border-emerald-500/30">Current Role</span>
+                            </div>
+                            <p class="text-sm font-mono text-cyan-400 mt-1">B&amp;D System Engineers &bull; Managed ICT Services Provider</p>
+                        </div>
+                        <span class="font-mono text-xs text-slate-400 bg-slate-850 px-3 py-1.5 rounded-lg border border-slate-800 self-start sm:self-center">
+                            Oct 2024 &ndash; Present
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-300 print-text-muted leading-relaxed">
+                        Primary technical escalation point delivering remote, phone, and onsite field support across diverse corporate client environments while maintaining strict Service Level Agreement (SLA) compliance.
+                    </p>
+                    <ul class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-sm text-slate-400 print-text-muted list-disc list-inside">
+                        <li>Administer Microsoft 365 (Outlook, Teams, OneDrive, SharePoint) and cloud sync troubleshooting.</li>
+                        <li>Manage Active Directory user accounts, group memberships, password resets, and MFA enforcement.</li>
+                        <li>Configure and troubleshoot FortiClient VPN tunnels, DNS, DHCP, TCP/IP, and Wi-Fi networks.</li>
+                        <li>Remediate malware and manage endpoint security via the AVG Admin Console.</li>
+                        <li>Provision and support 3CX VoIP phone systems, extensions, softphones, and call routing.</li>
+                        <li>Deploy and maintain Konica Minolta, HP, and Brother network printers with static IP configurations.</li>
+                    </ul>
+                </div>
+
+                <!-- Role 2 -->
+                <div class="p-6 rounded-2xl bg-slate-900/85 border border-slate-800 space-y-4 print-card">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-lg font-bold text-white print-text-dark">Junior Computer Technician</h3>
+                            <p class="text-sm font-mono text-cyan-400 mt-1">Vision D Technology</p>
+                        </div>
+                        <span class="font-mono text-xs text-slate-400 bg-slate-850 px-3 py-1.5 rounded-lg border border-slate-800 self-start sm:self-center">
+                            Feb 2024 &ndash; Aug 2024
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-300 print-text-muted leading-relaxed">
+                        Specialized in hardware diagnostics, component-level refurbishment, storage migrations, and clean Windows operating system rebuilds to extend enterprise and personal device lifecycles.
+                    </p>
+                    <ul class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-sm text-slate-400 print-text-muted list-disc list-inside">
+                        <li>Diagnosed hardware and OS faults, performing RAM, SSD, and processor upgrades on desktops and laptops.</li>
+                        <li>Executed bit-level HDD-to-SSD cloning and secure user data backup/migration workflows.</li>
+                        <li>Deployed fresh Windows OS builds, device drivers, and core productivity suites.</li>
+                        <li>Restored dozens of legacy systems into reliable, cost-effective workstations.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Projects Section -->
+        <section id="projects" class="space-y-6 scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800 pb-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-white print-text-dark">Featured Deployments & Projects</h2>
+                    <p class="text-sm text-slate-400 print-text-muted mt-1">Enterprise M365 operations, Linux hosting servers, client websites, and Windows utilities</p>
+                </div>
+
+                <!-- Interactive Filter Buttons -->
+                <div class="flex flex-wrap gap-2 no-print" id="project-filters">
+                    <button data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium bg-emerald-500 text-slate-950 transition-all cursor-pointer">
+                        All (7)
+                    </button>
+                    <button data-filter="systems" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition-all cursor-pointer">
+                        Systems & Security
+                    </button>
+                    <button data-filter="hosting" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition-all cursor-pointer">
+                        Infrastructure & Hosting
+                    </button>
+                    <button data-filter="webapps" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition-all cursor-pointer">
+                        Web & Apps
+                    </button>
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projects-grid">
+
+                <!-- Project 1: Microsoft 365 & Enterprise IT -->
+                <article data-category="systems" class="project-card flex flex-col justify-between p-6 rounded-2xl bg-slate-900/85 border border-cyan-500/35 hover:border-cyan-400/60 transition-all print-card">
+                    <div class="space-y-4">
+                        <div class="flex items-start justify-between gap-4">
+                            <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 font-mono text-xs">
+                                Systems & Security
+                            </span>
+                            <span class="font-mono text-xs text-slate-500">PRJ-01</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white print-text-dark">Microsoft 365, Active Directory & Endpoint Security Administration</h3>
+                            <p class="text-xs font-mono text-cyan-400 mt-1">Role: First Line IT Support Technician (B&amp;D System Engineers)</p>
+                        </div>
+                        <p class="text-sm text-slate-300 print-text-muted leading-relaxed">
+                            Day-to-day enterprise cloud, identity, communications, and endpoint security administration across multi-client production environments under strict SLA targets.
+                        </p>
+                        <ul class="space-y-2 text-sm text-slate-400 print-text-muted list-disc list-inside">
+                            <li>Administered Microsoft 365 tenants (Outlook, Teams, OneDrive, SharePoint, Word, Excel), resolving cloud sync and licensing issues.</li>
+                            <li>Managed Active Directory user lifecycle, security groups, password resets, and Multi-Factor Authentication (MFA).</li>
+                            <li>Configured FortiClient VPN remote access, AVG Admin Console malware remediation, 3CX VoIP extensions, and Konica Minolta/HP/Brother network printers.</li>
+                        </ul>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-800/80 flex flex-wrap gap-1.5">
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Microsoft 365</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Active Directory & MFA</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">FortiClient VPN</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">AVG Admin Console</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">3CX VoIP</span>
+                    </div>
+                </article>
+
+                <!-- Project 2: Multi-Domain Linux Web & Email Hosting -->
+                <article data-category="hosting systems" class="project-card flex flex-col justify-between p-6 rounded-2xl bg-slate-900/85 border border-slate-800 hover:border-emerald-500/40 transition-all print-card">
+                    <div class="space-y-4">
+                        <div class="flex items-start justify-between gap-4">
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-mono text-xs">
+                                Infrastructure & Hosting
+                            </span>
+                            <span class="font-mono text-xs text-slate-500">PRJ-02</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white print-text-dark">Multi-Domain Linux Web & Email Hosting Infrastructure</h3>
+                            <p class="text-xs font-mono text-cyan-400 mt-1">Role: Systems Architect & Administrator</p>
+                        </div>
+                        <p class="text-sm text-slate-300 print-text-muted leading-relaxed">
+                            Designed, deployed, and self-hosted a production Linux infrastructure serving multiple commercial websites and multi-domain email environments with real-time availability telemetry.
+                        </p>
+                        <ul class="space-y-2 text-sm text-slate-400 print-text-muted list-disc list-inside">
+                            <li>Configured Nginx virtual hosts, SSL/TLS termination, and Cloudflare Tunnels for zero-exposed-port routing.</li>
+                            <li>Hardened access via UFW firewall policies, SSH key authentication, and automated off-site Bash backups.</li>
+                            <li>Deployed a dark-themed Uptime Kuma monitoring dashboard to track site uptime and response latency.</li>
+                        </ul>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-800/80 flex flex-wrap gap-1.5">
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Ubuntu 24.04/26.04 LTS</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Nginx</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Docker</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Cloudflare Tunnels</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Uptime Kuma</span>
+                    </div>
+                </article>
+
+                <!-- Project 3: Commercial Web Design & Hosting -->
+                <article data-category="hosting webapps" class="project-card flex flex-col justify-between p-6 rounded-2xl bg-slate-900/85 border border-slate-800 hover:border-emerald-500/40 transition-all print-card">
+                    <div class="space-y-4">
+                        <div class="flex items-start justify-between gap-4">
+                            <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 font-mono text-xs">
+                                Web & DNS Hosting
+                            </span>
+                            <span class="font-mono text-xs text-slate-500">PRJ-03</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white print-text-dark">Commercial Web Design & Hosting Deployments</h3>
+                            <p class="text-xs font-mono text-cyan-400 mt-1">Role: Web Developer & Hosting Administrator</p>
+                        </div>
+                        <p class="text-sm text-slate-300 print-text-muted leading-relaxed">
+                            Built, launched, and maintained responsive websites using AI-assisted frontend development &amp; prompt engineering alongside domain DNS and Nginx/Cloudflare hosting infrastructure for commercial clients:
+                        </p>
+                        <ul class="space-y-2 text-sm text-slate-400 print-text-muted list-disc list-inside">
+                            <li><strong class="text-slate-200 print-text-dark">LuxEdge Interiors (luxedge.co.za):</strong> Domain registration, Cloudflare DNS/SSL setup, and responsive brand site.</li>
+                            <li><strong class="text-slate-200 print-text-dark">Gudani Construction:</strong> Self-hosted company web presence on Nginx with Cloudflare protection.</li>
+                            <li><strong class="text-slate-200 print-text-dark">Own Link IT Systems / NovaPulse Tech:</strong> Service branding, web presence, and Google Business Profile setup.</li>
+                        </ul>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-800/80 flex flex-wrap gap-1.5">
+                        <span class="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 font-mono text-[11px]">AI-Assisted Dev</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">HTML5 / CSS3 / JS</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Cloudflare DNS</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">GoDaddy DNS</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Nginx</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">GitHub Pages</span>
+                    </div>
+                </article>
+
+                <!-- Project 4: Internal Invoice & Billing System -->
+                <article data-category="hosting webapps" class="project-card flex flex-col justify-between p-6 rounded-2xl bg-slate-900/85 border border-slate-800 hover:border-emerald-500/40 transition-all print-card">
+                    <div class="space-y-4">
+                        <div class="flex items-start justify-between gap-4">
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-mono text-xs">
+                                Self-Hosted Web App
+                            </span>
+                            <span class="font-mono text-xs text-slate-500">PRJ-04</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white print-text-dark">Internal Invoice & Billing System</h3>
+                            <p class="text-xs font-mono text-cyan-400 mt-1">Role: Developer & Self-Hosted Administrator</p>
+                        </div>
+                        <p class="text-sm text-slate-300 print-text-muted leading-relaxed">
+                            Built using AI-assisted coding &amp; prompt engineering and self-hosted on Ubuntu Server with Nginx to streamline client quotes, recurring hosting billing records, and service tracking without third-party SaaS lock-in.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-800/80 flex flex-wrap gap-1.5">
+                        <span class="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 font-mono text-[11px]">AI Prompting</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Ubuntu Server</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Nginx Reverse Proxy</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">SSL/TLS</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Web Application Stack</span>
+                    </div>
+                </article>
+
+                <!-- Project 5: Bingo Fast Copy -->
+                <article data-category="systems webapps" class="project-card flex flex-col justify-between p-6 rounded-2xl bg-slate-900/85 border border-slate-800 hover:border-emerald-500/40 transition-all print-card">
+                    <div class="space-y-4">
+                        <div class="flex items-start justify-between gap-4">
+                            <span class="px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 font-mono text-xs">
+                                Windows Utility & Automation
+                            </span>
+                            <span class="font-mono text-xs text-slate-500">PRJ-05</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white print-text-dark">"Bingo Fast Copy" – Windows Data Recovery & Transfer Utility</h3>
+                            <p class="text-xs font-mono text-cyan-400 mt-1">Role: Creator & Developer</p>
+                        </div>
+                        <p class="text-sm text-slate-300 print-text-muted leading-relaxed">
+                            Engineered a standalone Windows GUI utility powered by Robocopy—with the PowerShell 5.1 interface and Robocopy wrapper developed via AI-assisted scripting &amp; prompt engineering—to execute resilient, high-speed file transfers from failing drives.
+                        </p>
+                        <ul class="space-y-2 text-sm text-slate-400 print-text-muted list-disc list-inside">
+                            <li>Wrapped multi-threaded Robocopy flags in an intuitive PowerShell GUI for bad-sector retry resilience.</li>
+                            <li>Compiled into a standalone Windows executable via PS2EXE and packaged with a native Inno Setup installer.</li>
+                        </ul>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-800/80 flex flex-wrap gap-1.5">
+                        <span class="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 font-mono text-[11px]">AI-Assisted Scripting</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">PowerShell 5.1</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Robocopy</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">PS2EXE</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Inno Setup</span>
+                    </div>
+                </article>
+
+                <!-- Project 6: Interactive Floor Plan -->
+                <article data-category="webapps" class="project-card flex flex-col justify-between p-6 rounded-2xl bg-slate-900/85 border border-slate-800 hover:border-emerald-500/40 transition-all print-card">
+                    <div class="space-y-4">
+                        <div class="flex items-start justify-between gap-4">
+                            <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 font-mono text-xs">
+                                Frontend Application
+                            </span>
+                            <span class="font-mono text-xs text-slate-500">PRJ-06</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white print-text-dark">Interactive HTML5 Canvas 2D Floor Plan & Interior Planner</h3>
+                            <p class="text-xs font-mono text-cyan-400 mt-1">Role: Frontend Developer</p>
+                        </div>
+                        <p class="text-sm text-slate-300 print-text-muted leading-relaxed">
+                            Prototyped and refined through AI-assisted coding &amp; prompt engineering, this browser-based 2D architectural and interior layout engine enables users to draw, measure, and customize residential floor plans—including double garages, verandahs, bedrooms, and modular kitchen layouts.
+                        </p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-800/80 flex flex-wrap gap-1.5">
+                        <span class="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 font-mono text-[11px]">AI Prompting</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">HTML5 Canvas 2D</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Vanilla JavaScript</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">CSS3</span>
+                    </div>
+                </article>
+
+                <!-- Project 7: Virtualized Enterprise Windows Server & AD Lab -->
+                <article data-category="systems" class="project-card md:col-span-2 flex flex-col justify-between p-6 rounded-2xl bg-slate-900/85 border border-slate-800 hover:border-emerald-500/40 transition-all print-card">
+                    <div class="space-y-3">
+                        <div class="flex items-start justify-between gap-4">
+                            <span class="px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-400 border border-amber-500/20 font-mono text-xs">
+                                Enterprise Systems Lab
+                            </span>
+                            <span class="font-mono text-xs text-slate-500">PRJ-07</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h3 class="text-lg font-bold text-white print-text-dark">Virtualized Enterprise Windows Server & Active Directory Lab</h3>
+                                <p class="text-xs font-mono text-cyan-400 mt-1">Role: Systems Administrator</p>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Windows Server</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Active Directory</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Group Policy (GPO)</span>
+                                <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">Hyper-V / VMware</span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-300 print-text-muted leading-relaxed">
+                            Architected an isolated multi-VM enterprise network lab to simulate corporate identity management, NAT virtual switch networking, internal DNS resolution, Group Policy Objects (GPOs), RDP access restrictions, and granular NTFS/Share folder permissions.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Certifications & Education Section -->
+        <section id="certifications" class="space-y-6 scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-800 pb-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-white print-text-dark">Certifications & Education</h2>
+                    <p class="text-sm text-slate-400 print-text-muted mt-1">Verified technical credentials and formal academic qualifications</p>
+                </div>
+                <span class="font-mono text-xs text-emerald-400">04 // CREDENTIALS</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Credential 1 -->
+                <div class="p-5 rounded-2xl bg-slate-900/85 border border-emerald-500/30 space-y-2 print-card">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider">Certified &bull; 2026</span>
+                        <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 font-mono text-xs">CWSA-1</span>
+                    </div>
+                    <h3 class="font-bold text-white print-text-dark">cPanel &amp; WHM System Administrator I</h3>
+                    <p class="text-sm text-slate-400 print-text-muted">cPanel University</p>
+                </div>
+
+                <!-- Credential 2 -->
+                <div class="p-5 rounded-2xl bg-slate-900/85 border border-emerald-500/30 space-y-2 print-card">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider">Certified &bull; 2026</span>
+                        <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 font-mono text-xs">CWSA-2</span>
+                    </div>
+                    <h3 class="font-bold text-white print-text-dark">cPanel &amp; WHM System Administrator II</h3>
+                    <p class="text-sm text-slate-400 print-text-muted">cPanel University</p>
+                </div>
+
+                <!-- Credential 3 -->
+                <div class="p-5 rounded-2xl bg-slate-900/85 border border-emerald-500/30 space-y-2 print-card">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider">Certified &bull; 2026</span>
+                        <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 font-mono text-xs">WHM</span>
+                    </div>
+                    <h3 class="font-bold text-white print-text-dark">WHM Administrator</h3>
+                    <p class="text-sm text-slate-400 print-text-muted">cPanel University</p>
+                </div>
+
+                <!-- Credential 4 -->
+                <div class="p-5 rounded-2xl bg-slate-900/85 border border-emerald-500/30 space-y-2 print-card">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider">Certified &bull; 2026</span>
+                        <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 font-mono text-xs">Firewall</span>
+                    </div>
+                    <h3 class="font-bold text-white print-text-dark">FortiGate Administrator</h3>
+                    <p class="text-sm text-slate-400 print-text-muted">Coursera</p>
+                </div>
+
+                <!-- Credential 5 -->
+                <div class="p-5 rounded-2xl bg-slate-900/85 border border-slate-800 space-y-2 print-card">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono text-cyan-400 uppercase tracking-wider">Degree (In Progress)</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-xs">UNISA</span>
+                    </div>
+                    <h3 class="font-bold text-white print-text-dark">Bachelor of Information Science</h3>
+                    <p class="text-sm text-slate-400 print-text-muted">University of South Africa</p>
+                </div>
+
+                <!-- Credential 6 -->
+                <div class="p-5 rounded-2xl bg-slate-900/85 border border-slate-800 space-y-2 print-card">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider">Certified &bull; 2025</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-xs">Cisco</span>
+                    </div>
+                    <h3 class="font-bold text-white print-text-dark">Network Support &amp; Security; Endpoint Security</h3>
+                    <p class="text-sm text-slate-400 print-text-muted">Cisco Networking Academy</p>
+                </div>
+
+                <!-- Credential 7 -->
+                <div class="p-5 rounded-2xl bg-slate-900/85 border border-slate-800 space-y-2 print-card">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider">Certified &bull; 2025</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-xs">3CX</span>
+                    </div>
+                    <h3 class="font-bold text-white print-text-dark">3CX Basic Certified Engineer</h3>
+                    <p class="text-sm text-slate-400 print-text-muted">3CX Communications</p>
+                </div>
+
+                <!-- Credential 8 -->
+                <div class="p-5 rounded-2xl bg-slate-900/85 border border-slate-800 space-y-2 print-card">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-mono text-cyan-400 uppercase tracking-wider">Coursework &bull; 2023</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-xs">Optimi</span>
+                    </div>
+                    <h3 class="font-bold text-white print-text-dark">CompTIA A+, CompTIA Network+, CCNA</h3>
+                    <p class="text-sm text-slate-400 print-text-muted">Optimi College</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact & Direct Outreach Section -->
+        <section id="contact" class="scroll-mt-24 no-print">
+            <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/30 border border-slate-800 p-6 sm:p-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="font-mono text-xs text-emerald-400 uppercase tracking-wider">05 // CONNECT</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white">Ready to support your servers, Microsoft 365 tenants &amp; hosting stack.</h2>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Available for IT Support, Microsoft 365 / Systems Administration, and Web &amp; Email Hosting Support roles in Johannesburg / Randburg or remote environments. Reach out directly via email or phone.
+                        </p>
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <a href="mailto:ndouronewaalecks@gmail.com?subject=Opportunity%20for%20Ndou%20Ronewa%20Alecks" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition-all shadow-lg shadow-emerald-500/20 inline-flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                Send Direct Email
+                            </a>
+                            <a href="tel:+27824698113" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-medium text-sm transition-all inline-flex items-center gap-2">
+                                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                                Call 082 469 8113
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 rounded-2xl bg-slate-950/80 border border-slate-800 p-5 space-y-3 font-mono text-xs">
+                        <div class="text-slate-400"># Quick Copy Contact Details</div>
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-slate-800">
+                            <span class="text-slate-200 truncate pr-2">ndouronewaalecks@gmail.com</span>
+                            <button onclick="copyText('ndouronewaalecks@gmail.com', 'Email copied to clipboard!')" class="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/25 transition-colors cursor-pointer shrink-0">
+                                Copy
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-slate-800">
+                            <span class="text-slate-200">+27 82 469 8113</span>
+                            <button onclick="copyText('082 469 8113', 'Phone number copied to clipboard!')" class="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/25 transition-colors cursor-pointer shrink-0">
+                                Copy
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-slate-800">
+                            <span class="text-slate-200">Randburg / Johannesburg, ZA</span>
+                            <span class="text-emerald-400">SAST (UTC+2)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 py-8 text-center text-xs text-slate-500 font-mono no-print">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span>&copy; 2026 Ndou Ronewa Alecks. Engineered for self-hosted &amp; static deployment.</span>
+            <span class="text-slate-600">Microsoft 365 &bull; cPanel/WHM &bull; Ubuntu/Nginx &bull; Active Directory</span>
+        </div>
+    </footer>
+
+    <script>
+// ... existing code ... -->
